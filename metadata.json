@@ -1,0 +1,7 @@
+{
+  "name": "Postcards",
+  "description": "A slow, intimate social platform built around the metaphor of physical postcards. Focused on slowness, texture, and meaningful connection.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
