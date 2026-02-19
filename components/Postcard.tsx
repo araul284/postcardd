@@ -33,11 +33,12 @@ const Postcard: React.FC<PostcardProps> = ({ postcard, onSave, isSaved }) => {
   const stampId = postcard.stampId || 'tea_cup';
 
   return (
-    <div className="flex flex-col items-center w-full max-w-lg mx-auto perspective-1000 animate-fade-in">
+    <div className="flex flex-col items-center w-full max-w-lg mx-auto perspective-1000 animate-fade-in group">
       <div 
-        className={`relative w-full aspect-[1.54/1] transition-transform duration-700 preserve-3d cursor-pointer ${isFlipped ? 'rotate-y-180' : ''}`}
+        className={`relative w-full aspect-[1.54/1] transition-transform duration-700 preserve-3d cursor-pointer shadow-lg hover:shadow-2xl ${isFlipped ? 'rotate-y-180' : ''}`}
         onClick={() => setIsFlipped(!isFlipped)}
       >
+        {/* Front of the Postcard (Writing Side) */}
         <div className="absolute inset-0 w-full h-full backface-hidden rounded shadow-xl bg-[#FAF9F6] p-4 md:p-6 border-2 border-[#E8E4D9] flex flex-col justify-between overflow-hidden">
            <div className="absolute left-[55%] top-[15%] bottom-[15%] w-[1px] bg-[#E8E4D9] opacity-60"></div>
            
@@ -52,12 +53,11 @@ const Postcard: React.FC<PostcardProps> = ({ postcard, onSave, isSaved }) => {
               </div>
 
               <div className="pl-4 flex flex-col items-end">
-                 {/* The Stamp Container with scalloped edge feel */}
+                 {/* The Stamp Container */}
                  <div className="relative rotate-3 mb-4 transition-transform hover:scale-110 duration-500">
                     <div className="w-16 h-20 md:w-20 md:h-24 bg-white p-[2px] shadow-md border-[1px] border-gray-200">
                        <StampIcon id={stampId} />
                     </div>
-                    {/* Simulated perforation dots around stamp */}
                     <div className="absolute -inset-1 border-[3px] border-dotted border-white/40 pointer-events-none"></div>
                     <div className="absolute top-1 right-1 text-[8px] text-white/60 font-bold mix-blend-overlay">2025</div>
                  </div>
@@ -89,6 +89,7 @@ const Postcard: React.FC<PostcardProps> = ({ postcard, onSave, isSaved }) => {
            </div>
         </div>
 
+        {/* Back of the Postcard (Image Side) */}
         <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded shadow-2xl bg-white overflow-hidden p-2 border border-gray-100">
           <div className="w-full h-full bg-gray-100 overflow-hidden rounded-sm relative">
              <img 
@@ -105,7 +106,7 @@ const Postcard: React.FC<PostcardProps> = ({ postcard, onSave, isSaved }) => {
         </div>
       </div>
 
-      <div className="flex gap-8 md:gap-12 mt-8 md:mt-12">
+      <div className="flex gap-8 md:gap-12 mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <button 
           onClick={(e) => { e.stopPropagation(); onSave?.(postcard.id); }}
           className={`flex flex-col items-center gap-2 transition-all hover:scale-105 ${isSaved ? 'text-[#9C3D32]' : 'text-gray-400'}`}
